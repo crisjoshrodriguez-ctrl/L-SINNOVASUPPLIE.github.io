@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&S INNOVA SUPLIE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Fondo general y letras doradas */
+body {
+  background-color:#121212; /* negro suave */
+  color:#d4af37; /* dorado */
+  scroll-behavior:smooth;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Fondo animado tipo agua para toda la página */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 70%);
+  animation: moveWater 20s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes moveWater {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-5%, 5%) rotate(1deg); }
+  50% { transform: translate(-10%, 0) rotate(0deg); }
+  75% { transform: translate(-5%, -5%) rotate(-1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Header */
+header {
+  background:linear-gradient(90deg,#1e1e1e,#2e11d1);
+  color:#d4af37;
+  text-align:center;
+  padding:30px 10px;
+}
+
+header .logo {
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
+  justify-content:center;
+}
+
+/* Círculo animado con logo */
+header .logo-circle {
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 3px 8px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: glow 2.5s infinite alternate;
+}
+
+header .logo-circle img {
+  width:50px;
+  height:50px;
+  border-radius:50%;
+}
+
+header .logo-circle:hover {
+  transform: scale(1.2) rotate(-5deg);
+  box-shadow: 0 0 30px #ffd700, 0 0 40px #d4af37, 0 0 50px #ffd700;
+  cursor:pointer;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 10px #d4af37; }
+  50% { box-shadow: 0 0 20px #ffd700, 0 0 30px #d4af37; }
+  100% { box-shadow: 0 0 10px #d4af37; }
+}
+
+header h1 {
+  font-size:2em;
+  font-weight:700;
+}
+
+header p {
+  font-size:1em;
+  color:#f5e6b3;
+}
+
+/* Navegación */
+nav {
+  display:flex;
+  justify-content:center;
+  background-color:#1e1e1e;
+  box-shadow:0 3px 8px rgba(0,0,0,0.5);
+}
+
+nav a {
+  color:#d4af37;
+  text-decoration:none;
+  padding:15px 25px;
+  font-weight:600;
+  transition: all 0.3s;
+}
+
+nav a:hover {
+  background-color:#333333;
+  border-radius:5px;
+}
+
+/* Secciones */
+section {
+  padding:70px 20px;
+  text-align:center;
+}
+
+section h2 {
+  font-size:2.2em;
+  margin-bottom:15px;
+  color:#d4af37;
+}
+
+section p {
+  max-width:800px;
+  margin:0 auto;
+  color:#f5e6b3;
+  font-size:1.1em;
+}
+
+/* Catálogo */
+.productos {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  margin-top:40px;
+  padding:0 20px;
+}
+
+.producto {
+  background-color:#1e1e1e;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.producto:hover {
+  transform: translateY(-6px);
+  box-shadow:0 6px 20px rgba(0,0,0,0.7);
+}
+
+.producto img {
+  width:100%;
+  height:200px;
+  border-radius:10px;
+  object-fit:cover;
+}
+
+.producto h3 {
+  color:#d4af37;
+  margin-top:15px;
+  font-size:1.3em;
+}
+
+.producto p {
+  color:#f5e6b3;
+  font-size:0.95em;
+  margin-top:5px;
+}
+
+/* Sección Nosotros con efecto agua */
+#nosotros {
+  background-color:#121212;
+}
+
+.nosotros-contenedor {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+  max-width:1000px;
+  margin:40px auto 0;
+  padding:0 20px;
+  text-align:left;
+}
+
+.nosotros-bloque {
+  position:relative;
+  border-radius:15px;
+  padding:25px;
+  background: linear-gradient(135deg,#2c2c2c,#1e1e1e);
+  color:#d4af37;
+  overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,0.5);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.nosotros-bloque h3,
+.nosotros-bloque p {
+  position:relative;
+  z-index:1;
+}
+
+/* Capas de olas animadas */
+.nosotros-bloque::before,
+.nosotros-bloque::after {
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  top:0;
+  left:0;
+  background: rgba(34, 143, 245, 0.1);
+  border-radius:40%;
+  z-index:0;
+  animation: wave 6s infinite linear;
+}
+
+.nosotros-bloque::after {
+  background: rgba(10, 198, 231, 0.205);
+  animation: wave 8s infinite linear reverse;
+}
+
+.nosotros-bloque:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:0 12px 25px rgb(0, 0, 0);
+}
+
+/* Animación de olas */
+@keyframes wave {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  25% { transform: translate(-45%, -55%) rotate(5deg); }
+  50% { transform: translate(-40%, -50%) rotate(0deg); }
+  75% { transform: translate(-45%, -45%) rotate(-5deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+/* Contacto */
+#contacto p {
+  font-size:1.1em;
+  color:#f5e6b3;
+  margin-top:10px;
+}
+
+/* Footer */
+footer {
+  background-color:#1e1e1e;
+  color:#d4af37;
+  text-align:center;
+  padding:20px;
+  font-size:0.9em;
+  letter-spacing:0.5px;
+}
+
+footer span {
+  font-weight:600;
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-circle">
+        <img src="Logo.png" alt="Logo L&S">
+      </div>
+      <div>
+        <h1>L&S INNOVA SUPLIE</h1>
+        <p>Accesorios y suministros de oficina</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="https://drive.google.com/file/d/1XgogwyK2HDFoRJWJlgYbflg_nGHHZpay/view?usp=sharing" target="_blank">Catálogo</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section id="inicio">
+    <h2>Bienvenidos a L&S INNOVA SUPLIE</h2>
+    <p>Tu espacio ideal para encontrar los mejores artículos de oficina y papelería con estilo, calidad y profesionalismo. ¡Descubre nuestro catálogo y déjate inspirar!</p>
+  </section>
+
+  <section id="catalogo">
+    <h2>Nuestro Catálogo</h2>
+    <div class="productos">
+      <div class="producto">
+        <img src="https://m.media-amazon.com/images/I/618saNONb7L._AC_SL1500_.jpg" alt="Papel Crespe">
+        <h3>Papel Crespe</h3>
+        <p>Perfecto para manualidades, decoraciones y proyectos escolares.</p>
+      </div>
+      <div class="producto">
+        <img src="https://folder.es/44893-large_default/archivador-folder-color-folio-ancho-negro.jpg" alt="Folders">
+        <h3>Folders</h3>
+        <p>Organiza tus documentos con elegancia y durabilidad.</p>
+      </div>
+      <div class="producto">
+        <img src="https://utilesescolares.es/wp-content/uploads/2024/04/Tipos-de-cartulinas-400x267.jpg" alt="Cartulinas">
+        <h3>Cartulinas</h3>
+        <p>Disponibles en distintos colores y texturas para tus ideas creativas.</p>
+      </div>
+      <div class="producto">
+        <img src="https://papeleraelinca.pe/wp-content/uploads/2025/01/ROLLO-PAPEL-KRAFT81.jpg" alt="Papel Kraft">
+        <h3>Papel Kraft</h3>
+        <p>Ideal para envolver, decorar o proteger tus materiales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <h2>Nosotros</h2>
+    <div class="nosotros-contenedor">
+      <div class="nosotros-bloque">
+        <h3>🌟 Misión</h3>
+        <p>Ofrecer productos de papelería y oficina de la mejor calidad, brindando un servicio eficiente y personalizado que responda a las necesidades de nuestros clientes.</p>
+      </div>
+      <div class="nosotros-bloque">
+        <h3>🚀 Visión</h3>
+        <p>Ser líderes en soluciones de oficina y papelería en la región, destacando por nuestra innovación, compromiso y excelencia en el servicio.</p>
+      </div>
+      <div class="nosotros-bloque">
+        <h3>💎 Valores</h3>
+        <p>Responsabilidad, innovación, compromiso, confianza y calidad son los pilares que nos definen como empresa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contáctanos</h2>
+    <p>📞 849-848-9480 / 809-842-2374 / 809-659-2024</p>
+    <p>📧 <a href="mailto:lysinnovasup@lysinnovasup.org" style="color:#d4af37;">lysinnovasup@lysinnovasup.org</a> | <a href="mailto:katherine@lysinnovasup.org" style="color:#d4af37;">katherine@lysinnovasup.org</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 <span>L&S INNOVA SUPLIE</span> | Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>
